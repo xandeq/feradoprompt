@@ -118,6 +118,8 @@ export default function Home() {
 
   useEffect(() => {
     const sid = ensureSessionId();
+    // localStorage so existe no cliente: ler no mount evita divergencia de hidratacao no export estatico
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSessionId(sid);
     const saved = localStorage.getItem(API_KEY_STORAGE);
     if (saved) setApiKey(saved);
